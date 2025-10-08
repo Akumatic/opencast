@@ -206,7 +206,7 @@ public class SearchRestService extends AbstractJobProducerEndpoint {
     if (StringUtils.isNotEmpty(text)) {
       BoolQueryBuilder textQuery = QueryBuilders.boolQuery();
       textQuery.should(QueryBuilders.matchQuery("fulltext", text).operator(Operator.AND).fuzziness("AUTO"));
-      textQuery.should(QueryBuilders.matchQuery("fulltext_ngram", text).operator(Operator.AND));
+      textQuery.should(QueryBuilders.matchQuery("fulltext_ngram", text).operator(Operator.OR));
       textQuery.should(QueryBuilders.wildcardQuery("fulltext", "*" + text.toLowerCase() + "*"));
       textQuery.minimumShouldMatch(1);
       query.must(textQuery);

@@ -108,7 +108,8 @@
           "text": {
             "type" : "search_as_you_type",
             "analyzer": "autocomplete_analyzer",
-            "search_analyzer": "whitespace_analyzer"
+            "search_analyzer": "whitespace_analyzer",
+            "copy_to": ["fulltext_ngram"]
           },
 
           "fulltext_ngram": {

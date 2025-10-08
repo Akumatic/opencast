@@ -109,6 +109,12 @@
             "type" : "search_as_you_type",
             "analyzer": "autocomplete_analyzer",
             "search_analyzer": "whitespace_analyzer"
+          },
+
+          "fulltext_ngram": {
+            "type": "text",
+            "analyzer": "ngram_analyzer",
+            "search_analyzer": "whitespace_analyzer"
           }
       },
       "dynamic_templates" : [

@@ -56,6 +56,7 @@ import com.google.gson.Gson;
 
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.math.NumberUtils;
+import org.elasticsearch.index.query.BoolQueryBuilder;
 import org.elasticsearch.index.query.Operator;
 import org.elasticsearch.index.query.QueryBuilders;
 import org.elasticsearch.search.SearchHit;
@@ -203,7 +204,12 @@ public class SearchRestService extends AbstractJobProducerEndpoint {
     }
 
     if (StringUtils.isNotEmpty(text)) {
-      query.must(QueryBuilders.wildcardQuery("fulltext", "*" + text.toLowerCase() + "*"));
+      BoolQueryBuilder textQuery = QueryBuilders.boolQuery();
+      textQuery.should(QueryBuilders.matchQuery("fulltext", text).operator(Operator.AND).fuzziness("AUTO"));
+      textQuery.should(QueryBuilders.matchQuery("fulltext_ngram", text).operator(Operator.AND));
+      textQuery.should(QueryBuilders.wildcardQuery("fulltext", "*" + text.toLowerCase() + "*"));
+      textQuery.minimumShouldMatch(1);
+      query.must(textQuery);
     }
 
     var user = securityService.getUser();

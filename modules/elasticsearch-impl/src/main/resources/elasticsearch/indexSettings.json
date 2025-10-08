@@ -31,6 +31,11 @@
           "lowercase",
           "icu_folding"
         ]
+      },
+      "ngram_analyzer": {
+        "type": "custom",
+        "tokenizer": "ngram_tokenizer",
+        "filter": ["lowercase", "icu_folding"]
       }
     },
     "char_filter": {
@@ -51,6 +56,14 @@
           "punctuation",
           "symbol"
         ]
+      }
+    },
+    "tokenizer": {
+      "ngram_tokenizer": {
+        "type": "ngram",
+        "min_gram": 3,
+        "max_gram": 10,
+        "token_chars": [ "letter", "digit" ]
       }
     }
   }

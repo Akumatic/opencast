@@ -63,7 +63,7 @@
         "type": "ngram",
         "min_gram": 3,
         "max_gram": 4,
-        "token_chars": [ "letter", "digit" ]
+        "token_chars": [ "letter", "digit", "punctuation", "symbol" ]
       }
     }
   }
